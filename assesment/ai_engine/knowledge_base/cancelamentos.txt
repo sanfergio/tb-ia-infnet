@@ -1,0 +1,3 @@
+Cancelamentos
+Uma entrega pode ser cancelada antes de ser concluída. A equipe deve registrar o motivo do cancelamento no sistema.
+Depois que a entrega é concluída, o cancelamento não está disponível pelo fluxo operacional.

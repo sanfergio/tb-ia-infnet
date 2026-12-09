@@ -1,0 +1,4 @@
+Tarifas
+O custo da entrega é calculado pela distância e pela tarifa por quilômetro do plano do comerciante.
+Quando o cálculo por distância ficar abaixo da tarifa mínima do plano, cobra-se a tarifa mínima.
+Um plano não cadastrado deve ser tratado como erro e nunca deve receber uma tarifa presumida.

@@ -1,0 +1,3 @@
+Reembolsos
+Pedidos de reembolso devem ser analisados pela equipe financeira conforme o contrato e as evidências do caso.
+O assistente pode indicar o procedimento, mas não aprova nem calcula um reembolso sem a análise autorizada.

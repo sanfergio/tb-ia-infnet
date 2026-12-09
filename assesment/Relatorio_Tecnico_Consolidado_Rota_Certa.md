@@ -5,6 +5,20 @@
 **Avaliação:** AT (Assessment)  
 **Data:** Dezembro de 2026
 
+Links (Lovable): 
+
+https://certo-parcel-confirmation.lovable.app
+https://courier-completion-compass.lovable.app
+https://caminho-certo-rastreio-facil.lovable.app
+
+![alt text](image.png)
+![alt text](image-1.png)
+![alt text](image-2.png)
+
+Video:
+
+
+
 ---
 
 ## 1. Introdução

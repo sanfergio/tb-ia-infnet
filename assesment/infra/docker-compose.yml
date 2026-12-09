@@ -1,0 +1,70 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: rota_certa
+      POSTGRES_USER: rota_certa
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-assessment-local-password}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U rota_certa -d rota_certa"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile
+    environment:
+      DATABASE_URL: postgresql+psycopg://rota_certa:${POSTGRES_PASSWORD:-assessment-local-password}@db:5432/rota_certa
+      API_ACCESS_TOKEN: ${API_ACCESS_TOKEN:-local-assessment-token}
+      FRONTEND_ORIGINS: http://localhost:3000
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.frontend
+      args:
+        VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  ai_engine:
+    build:
+      context: ..
+      dockerfile: infra/Dockerfile.ai
+    environment:
+      OLLAMA_URL: http://ollama:11434
+      KNOWLEDGE_BASE: /app/ai_engine/knowledge_base
+    ports:
+      - "8100:8100"
+    depends_on:
+      - ollama
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:0.6.8
+    volumes:
+      - ollama_data:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  ollama_data:

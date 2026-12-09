@@ -1,0 +1,4 @@
+Repasses
+Os repasses aos comerciantes seguem o calendário financeiro acordado em contrato.
+O valor e a data de cada repasse devem ser conferidos no painel autenticado da conta do comerciante.
+O assistente não pode inventar valores, datas ou promessas de pagamento.
